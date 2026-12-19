@@ -1,0 +1,32 @@
+---
+project: "Nome do Projeto"
+style_direction: "Ex.: Editorial limpo / Técnico preciso / Artesanal acolhedor"
+wcag_target: "AA (contraste mínimo 4.5:1)"
+colors:
+  background: "#FFFFFF"
+  surface: "#F7F7F5"
+  ink_primary: "#141413"
+  ink_secondary: "#5C5C58"
+  accent: "#1D4ED8"
+  border: "#E5E5E0"
+  danger: "#B91C1C"
+typography:
+  display: "Fonte de título com personalidade"
+  body: "Fonte de leitura limpa"
+  scale: "fluida com clamp()"
+---
+
+# DESIGN.md — Contrato Visual
+
+## Por que essa estética?
+Explique em 2–3 frases por que essa paleta, tipografia e layout combinam com o público e o assunto real do produto.
+
+## Regras de Layout
+- Alinhamento predominante:
+- Espaçamento base e ritmo entre seções:
+- Comportamento mobile (375px) → desktop (1440px):
+
+## Anti-padrões proibidos neste projeto
+- Gradientes neon/roxo genéricos sem relação com a marca.
+- Emojis como ícones de interface.
+- Etiquetas ALL-CAPS exageradas acima de todo título.
