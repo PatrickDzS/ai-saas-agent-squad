@@ -1,0 +1,28 @@
+# PROJECT_BRIEF.md — Visão e Escopo do Projeto
+
+> Preenchido junto com `agents/02-brainstorm-strategist.md` antes de qualquer linha de código.
+
+## 1. Visão em 1 frase
+- **O que é:**
+- **Para quem é:**
+- **Qual dor resolve:**
+
+## 2. Objetivos e Métricas de Sucesso
+- **Objetivo principal do MVP:**
+- **Métrica de ativação:**
+
+## 3. Escopo do MVP (Entra vs. Não Entra)
+- **Entra:**
+  - [ ] ...
+- **Não entra agora:**
+  - [ ] ...
+
+## 4. Identidade e Tom de Voz
+- **Personalidade da marca:**
+- **Referências visuais:**
+- **O que evitar:**
+
+## 5. Requisitos de Dados, Segurança e LGPD
+- **Coleta dados pessoais ou sensíveis?** (Sim/Não — quais?)
+- **Modelo de cobrança:** (Gratuito / Assinatura / Créditos)
+- **Multi-tenant?** (Sim/Não)
