@@ -2,7 +2,7 @@
 
 Fonte única de verdade para todos os agentes deste repositório (Claude Code, Codex, Cursor, Gemini CLI, Windsurf). Arquivos específicos de ferramenta (`CLAUDE.md`) apenas apontam para cá.
 
-## 1. Arquitetura do Esquadrão (9 Agentes)
+## 1. Arquitetura do Esquadrão (10 Agentes)
 
 | # | Agente | Arquivo | Permissão | Missão principal |
 | --- | --- | --- | --- | --- |
@@ -15,6 +15,7 @@ Fonte única de verdade para todos os agentes deste repositório (Claude Code, C
 | 07 | **Cybersecurity Auditor** | `agents/07-cybersecurity-auditor.md` | Leitura / Auditoria | Audita OWASP Top 10, Auth/IDOR, segredos, CORS, webhooks, rate limit e checklist 44 pontos |
 | 08 | **LGPD & Privacy Officer** | `agents/08-lgpd-privacy-officer.md` | Leitura / Auditoria | Valida bases legais, minimização, consentimento, exclusão real de conta e logs sem PII |
 | 09 | **QA & UI Tester** | `agents/09-qa-ui-tester.md` | Leitura / Testes | Testa se todos os botões, links, formulários, estados e layouts funcionam corretamente |
+| 10 | **Token Optimizer** | `agents/10-token-optimizer.md` | Leitura / FinOps | Controla uso de tokens, roteamento de modelos, caching, compactação e enxugamento de contexto |
 
 ## 2. Hard Release Gates (Regras Bloqueantes)
 Baseado em padrões de `ageebgee-solutions/claude-agent-sdlc-toolkit` e `VoltAgent/awesome-claude-code-subagents`:
@@ -34,6 +35,7 @@ Carregue sob demanda (*progressive disclosure*):
 - Migrações, índices e políticas RLS (Supabase) → `skills/database-supabase/SKILL.md`
 - Conformidade LGPD para SaaS no Brasil → `skills/lgpd-compliance/SKILL.md`
 - Verificação de botões, formulários, rotas e responsividade → `skills/qa-button-checklist/SKILL.md`
+- Economia e controle de tokens / FinOps de IA → `skills/token-optimizer/SKILL.md`
 
 ## 4. Fluxo Padrão de Execução
 `02-brainstorm` → `PROJECT_BRIEF.md` → `05-design` (`DESIGN.md`) + `06-database` → `04-software-engineer` → paralelo (`07-cybersecurity`, `08-lgpd`, `09-qa-ui-tester`, `03-project-alignment`) → `01-orchestrator-reviewer` (`APPROVED` / `BLOCKED`).

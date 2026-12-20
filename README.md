@@ -6,9 +6,9 @@ Kit completo de **multi-agentes e skills (`SKILL.md`)** para construir SaaS e si
 
 ## O que vem neste repositório
 
-* **9 agentes especializados** (`agents/`) com escopo claro, modelo sugerido e princípio de menor privilégio (revisores são *read-only*, apenas engenheiros/UI/DB escrevem código).
+* **10 agentes especializados** (`agents/`) com escopo claro, modelo sugerido e princípio de menor privilégio (revisores são *read-only*, apenas engenheiros/UI/DB escrevem código).
 
-* **9 skills modulares** (`skills/`), incluindo a skill separada **`website-builder`** para sites/landing pages de elite e **`observability-evals`** para logs sem PII, custos de IA e *evals*.
+* **10 skills modulares** (`skills/`), incluindo a skill separada **`website-builder`** para sites/landing pages de elite e **`observability-evals`** para logs sem PII, custos de IA e *evals*, e **`token-optimizer`** (Agente 10) para economia de tokens e roteamento de modelos.
 
 * **Playbooks de orquestração** (`workflows/`) e **hard release gates** que impedem subir código sem QA, segurança, LGPD e alinhamento com o projeto.
 
@@ -43,7 +43,7 @@ Kit completo de **multi-agentes e skills (`SKILL.md`)** para construir SaaS e si
 ## Como instalar no seu projeto
 
 ```
-# 1. Instalar os 9 agentes e 9 skills na pasta .claude/ do seu projeto
+# 1. Instalar os 10 agentes e 10 skills na pasta .claude/ do seu projeto
 chmod +x scripts/*.sh
 ./scripts/install-local-agents.sh /caminho/do/seu/projeto
 
@@ -64,7 +64,7 @@ python3 scripts/validate_squad.py
 ```
 git init
 git add .
-git commit -m "feat: ai-saas-agent-squad with 9 agents, 9 skills, CI, gitleaks, MIT license and Playwright QA"
+git commit -m "feat: ai-saas-agent-squad with 10 agents, 10 skills, CI, gitleaks, MIT license and Playwright QA"
 git branch -M main
 git remote add origin https://github.com/PatrickDzS/ai-saas-agent-squad.git
 git push -u origin main
