@@ -1,100 +1,211 @@
-# AI SaaS Agent Squad
+<div align="center">
 
-[License: MIT](https://www.google.com/search?q=LICENSE)
+# 🤖 AI SaaS Agent Squad
 
-Kit completo de **multi-agentes e skills (`SKILL.md`)** para construir SaaS e sites profissionais com IA — organizado para ser facilmente pesquisado, versionado no GitHub e instalado em Claude Code, Codex, Cursor, Gemini CLI e Windsurf.
+**Um time completo de 10 especialistas em IA para planejar, desenhar, programar, auditar e lançar SaaS e sites profissionais — funcionando em qualquer modelo, inclusive no plano gratuito e em máquinas locais modestas.**
 
-## O que vem neste repositório
+[![Licença: MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-blue.svg)](./LICENSE)
+[![Agentes](https://img.shields.io/badge/Agentes-10_Especialistas-2ea44f.svg)](#-os-10-agentes)
+[![Skills](https://img.shields.io/badge/Skills-10_M%C3%B3dulos-6f42c1.svg)](#-as-10-skills)
+[![Modelos](https://img.shields.io/badge/Modelos-100%25_Agn%C3%B3stico-f59e0b.svg)](#-agente-10-economia-de-tokens-free-tier--local-leve)
+[![Compatibilidade](https://img.shields.io/badge/OpenCode%20|%20Hermes%20|%20Claude%20|%20Cursor%20|%20Codex-Compat%C3%ADvel-0ea5e9.svg)](#-como-instalar-passo-a-passo)
 
-* **10 agentes especializados** (`agents/`) com escopo claro, modelo sugerido e princípio de menor privilégio (revisores são *read-only*, apenas engenheiros/UI/DB escrevem código).
+[Entender em 30s](#-o-que-é-este-projeto) • [Os 10 Agentes](#-os-10-agentes) • [Economia de Tokens](#-agente-10-economia-de-tokens-free-tier--local-leve) • [Como Instalar](#-como-instalar-passo-a-passo) • [Primeiro Uso](#-primeiro-uso-em-3-passos)
 
-* **10 skills modulares** (`skills/`), incluindo a skill separada **`website-builder`** para sites/landing pages de elite e **`observability-evals`** para logs sem PII, custos de IA e *evals*, e **`token-optimizer`** (Agente 10) para economia de tokens e roteamento de modelos.
+</div>
 
-* **Playbooks de orquestração** (`workflows/`) e **hard release gates** que impedem subir código sem QA, segurança, LGPD e alinhamento com o projeto.
+---
 
-* **CI e segurança determinística:** `.github/workflows/validate.yml` (validação automática de frontmatter e *secret scan*), `.gitleaks.toml` (chaves Supabase, Stripe, OpenAI e Google/Gemini) e `scripts/validate_squad.py`.
+## 💡 O que é este projeto?
 
-* **Template de QA E2E:** `templates/qa-playwright/qa-buttons-and-routes.spec.ts` para checar botões, links, console limpo e responsividade (`375px` e `1440px`).
+Quando você pede para **uma única IA** fazer tudo ao mesmo tempo — pensar na ideia, desenhar a tela, criar o banco de dados, programar, cuidar da segurança e testar — ela costuma se perder, gerar código com visual genérico, esquecer regras de segurança e **gastar sua cota de tokens muito rápido**.
 
-* **Templates prontos:** `PROJECT_BRIEF.md.template` e `DESIGN.md.template`.
+O **AI SaaS Agent Squad** resolve isso dividindo o trabalho em uma **equipe organizada de 10 arquivos de instrução**, no padrão aberto **`AGENTS.md` + `SKILL.md`**:
 
-* **Scripts de instalação** (`scripts/`) para instalar os agentes localmente ou puxar as skills originais do GitHub via `npx skills`.
+* **Agente (`agents/`):** é o *profissional* (ex.: Programador, Designer, Auditor de Segurança, Testador de QA). Cada um sabe exatamente o que pode e o que **não** pode fazer.
+* **Skill (`skills/`):** é o *manual técnico* carregado só quando necessário (ex.: pagamentos com Stripe, banco Supabase, LGPD, construção de sites). Isso economiza memória e tokens.
+* **Release Gate (Portão de Qualidade):** regra que **bloqueia** o lançamento se algo essencial faltar (botão quebrado, falha de segurança, vazamento de chave ou falta de adequação à LGPD).
 
-## Fontes e referências pesquisadas no GitHub
+> **Não fica preso a nenhuma empresa.** Os agentes usam níveis genéricos (`model_tier: fast | balanced | reasoning`), funcionando tanto em APIs pagas quanto em planos gratuitos ou modelos locais.
 
-* `anthropics/skills` — padrão `SKILL.md` e `frontend-design`
+---
 
-* `vercel-labs/agent-skills` e `vercel-labs/skills` — `web-design-guidelines`, performance Next.js/React e CLI `npx skills`
+## 🔄 Como o time trabalha junto
 
-* `nextlevelbuilder/ui-ux-pro-max-skill` — inteligência de estilos, paletas, tipografia e anti-padrões
-
-* `obra/superpowers` — brainstorming, planos curtos, worktrees, TDD e code review
-
-* `VoltAgent/awesome-claude-code-subagents` — padrão de subagentes `.claude/agents/` e roteamento de ferramentas
-
-* `ageebgee-solutions/claude-agent-sdlc-toolkit` — *hard release gates* (orquestrador não coda, aprovação dupla QA + Produto)
-
-* `andrefelipevsilva/skill-saas-seguro` — checklist brasileiro de 44 pontos para segurança de SaaS e LGPD
-
-* `briiirussell/cybersecurity-skills` — auditoria OWASP Top 10:2025, APIs, dependências e risco de IA
-
-* `stripe/ai` e `supabase/agent-skills` — skills oficiais de pagamentos e banco de dados
-
-## Como instalar no seu projeto
-
-```
-# 1. Instalar os 10 agentes e 10 skills na pasta .claude/ do seu projeto
-chmod +x scripts/*.sh
-./scripts/install-local-agents.sh /caminho/do/seu/projeto
-
-# 2. (Opcional) Baixar também as skills oficiais upstream via npx skills
-./scripts/install-upstream-skills.sh
-
+```mermaid
+flowchart LR
+    A["💡 02. Brainstorm<br/>(PROJECT_BRIEF.md)"] --> B["🎨 05. Design<br/>(DESIGN.md)"]
+    A --> C["🗄️ 06. Banco de Dados<br/>(Schema & RLS)"]
+    B --> D["💻 04. Engenharia<br/>(Código + TDD)"]
+    C --> D
+    D --> E["🔍 Revisão em Paralelo<br/>07. Segurança • 08. LGPD<br/>09. QA • 03. Alinhamento"]
+    E --> F{"🚦 01. Orquestrador<br/>(APPROVED / BLOCKED)"}
+    T["⚡ 10. Token Optimizer<br/>(Free-Tier & Local Leve)"] -.-> A
+    T -.-> D
+    T -.-> E
 ```
 
-## Validação local
+1. **Planejar:** o `02-brainstorm-strategist` faz as perguntas certas e gera o `PROJECT_BRIEF.md`.
+2. **Projetar:** o `05-design-specialist` define o visual (`DESIGN.md`) e o `06-database-architect` modela o banco.
+3. **Construir:** o `04-software-engineer` programa em camadas limpas e com testes.
+4. **Revisar:** segurança, LGPD, QA e alinhamento auditam o trabalho (sem alterar código à força).
+5. **Aprovar:** o `01-orchestrator-reviewer` só libera o projeto quando **QA** e **Alinhamento** aprovam juntos e não há falha crítica (`P0`).
+6. **Economizar:** o `10-token-optimizer` acompanha tudo para não estourar cota de API nem travar sua GPU/CPU.
 
-```
-python3 scripts/validate_squad.py
+---
 
-```
+## 👥 Os 10 Agentes
 
-## Como publicar este repositório no seu GitHub
+Cada agente segue o princípio do **menor privilégio**: revisores e auditores são *somente leitura* — apenas os agentes de Engenharia, Design e Banco escrevem código.
 
-```
-git init
-git add .
-git commit -m "feat: ai-saas-agent-squad with 10 agents, 10 skills, CI, gitleaks, MIT license and Playwright QA"
-git branch -M main
-git remote add origin https://github.com/PatrickDzS/ai-saas-agent-squad.git
-git push -u origin main
+| # | Agente | Permissão | O que ele faz (em resumo) |
+| :-: | :--- | :---: | :--- |
+| **01** | **Orchestrator & Reviewer** | 👀 Leitura | Divide tarefas, chama especialistas e controla o gate final (**nunca coda**). |
+| **02** | **Brainstorm & Strategist** | 👀 Leitura | Questiona premissas, ajuda a definir o escopo e gera o `PROJECT_BRIEF.md`. |
+| **03** | **Project Alignment Guardian** | 👀 Leitura | Garante que cada tela e funcionalidade siga o objetivo real do projeto. |
+| **04** | **Software Engineer (Coder)** | ✏️ Escrita | Escreve código limpo, modular (arquivos `< 300` linhas) e com TDD. |
+| **05** | **Design & UI Specialist** | ✏️ Escrita | Cria `DESIGN.md`, layout, tipografia, acessibilidade e evita visual genérico de IA. |
+| **06** | **Database Architect** | ✏️ Escrita | Modela PostgreSQL/Supabase, migrações, índices multi-tenant, RLS e vetores RAG. |
+| **07** | **Cybersecurity Auditor** | 👀 Leitura | Checa OWASP Top 10, Auth/IDOR, segredos, CORS, webhooks e checklist de 44 pontos. |
+| **08** | **LGPD & Privacy Officer** | 👀 Leitura | Verifica bases legais, consentimento, exclusão real de conta e logs sem dados pessoais. |
+| **09** | **QA & UI Tester** | 👀 Leitura | Testa botões, links, formulários, estados de erro e layout no celular e desktop. |
+| **10** | **Token Optimizer** | 👀 Leitura | Identifica o modelo ativo, reduz gasto de tokens e ativa modos Free-Tier e Local Leve. |
 
-```
+---
 
-## Como usar em outros agentes (OpenCode, Hermes, Codex, Cursor…)
+## 🧩 As 10 Skills
 
-O padrão **`AGENTS.md` + `skills/<nome>/SKILL.md`** é portável: basta copiar a pasta de skills para o diretório que cada ferramenta escaneia.
+As skills ficam em `skills/<nome>/SKILL.md` e são carregadas **sob demanda** (*progressive disclosure*):
 
-| Agente | Escopo do projeto | Escopo global | Como acionar |
-| --- | --- | --- | --- |
-| **OpenCode** | `.opencode/skills/<nome>/SKILL.md` *(também lê `.claude/skills/` e `.agents/skills/`)* | `~/.config/opencode/skills/` | Automático ou via `@nome-da-skill` |
-| **Hermes Agent** | `skills.external_dirs` no `config.yaml` *(apontando para `.agents/skills`)* | `~/.hermes/skills/<categoria>/<nome>/SKILL.md` | Aparece em `skills_list()` e via `/nome-da-skill` |
-| **Claude Code** | `.claude/skills/` e `.claude/agents/` | `~/.claude/skills/` e `~/.claude/agents/` | `CLAUDE.md` apontando para `AGENTS.md` |
-| **Cursor / Codex / Gemini CLI / Windsurf** | `.agents/skills/` + `AGENTS.md` na raiz | `~/.agents/skills/` | Automático pela raiz do projeto |
+| Skill | Quando usar |
+| :--- | :--- |
+| **`website-builder`** | Sites, landing pages, `DESIGN.md`, SEO, acessibilidade e Core Web Vitals. |
+| **`dev-workflow`** | Planejamento curto, git worktrees, TDD e revisão de código. |
+| **`saas-architecture`** | Multi-tenancy, RLS, RAG, controle de planos (*entitlements*) e medição de uso. |
+| **`auth-security`** | Login, sessões, JWT, cookies seguros, RBAC e proteção de segredos. |
+| **`billing-stripe`** | Checkout Stripe, webhooks idempotentes e portal do cliente. |
+| **`database-supabase`** | Migrações, índices e políticas RLS no Supabase/PostgreSQL. |
+| **`lgpd-compliance`** | Adequação à LGPD para SaaS no Brasil. |
+| **`qa-button-checklist`** | Checklist prático para testar botões, rotas, formulários e responsividade. |
+| **`observability-evals`** | Logs estruturados sem PII, acompanhamento de custos de IA e *evals*. |
+| **`token-optimizer`** | Etapa 0 do modelo ativo, **Modo Free-Tier** e **Modo Local Leve**. |
+
+---
+
+## ⚡ Agente 10: Economia de Tokens (Free-Tier & Local Leve)
+
+Quem usa **plano gratuito** esbarra rápido em limites de requisição (`HTTP 429`). Quem roda **IA local** costuma sofrer com falta de VRAM e lentidão. O `10-token-optimizer` resolve os dois cenários:
+
+| Passo / Modo | Como funciona na prática |
+| :--- | :--- |
+| **Etapa 0 (Diagnóstico)** | Antes de agir, identifica o modelo em uso e verifica como ele cobra entrada, saída, *reasoning*/pensamento, cache e limites do plano gratuito. |
+| **Modo Free-Tier** | Executa agentes **em sequência** (em vez de disparar vários ao mesmo tempo), agrupa leituras, usa `grep` e diffs mínimos, respeita `Retry-After` e ajuda a alternar entre provedores gratuitos sem violar os termos de uso. |
+| **Modo Local Leve** | Mantém **1 único modelo carregado** (`Q4_K_M`, 7B–14B) trocando o papel por prompt, fixa o contexto (`num_ctx`) entre `8k–16k`, ativa **Flash Attention** com KV cache quantizado (`q8_0` ou `q4_0`) e mantém o `AGENTS.md` enxuto (`< 200` linhas). |
+
+---
+
+## 🚀 Como instalar (passo a passo)
+
+Primeiro, baixe o repositório para o seu computador:
 
 ```bash
-# Padrão universal (OpenCode, Codex, Cursor, Gemini CLI e compatíveis)
-mkdir -p .agents/skills
-cp -r /caminho/ai-saas-agent-squad/skills/* .agents/skills/
-cp /caminho/ai-saas-agent-squad/AGENTS.md ./AGENTS.md
-
-# Hermes Agent (global, disponível em qualquer sessão)
-mkdir -p ~/.hermes/skills/saas-squad
-cp -r /caminho/ai-saas-agent-squad/skills/* ~/.hermes/skills/saas-squad/
+git clone https://github.com/PatrickDzS/ai-saas-agent-squad.git
+cd ai-saas-agent-squad
 ```
 
-No **OpenCode**, mantenha o nome da pasta idêntico ao campo `name:` (minúsculas e hífen) no `SKILL.md` e, se quiser controlar acesso por skill, use `allow` / `ask` / `deny` em `opencode.json`.
+Depois, escolha a opção da ferramenta que você usa:
 
-## Licença
+### Opção 1 — Padrão Universal (OpenCode, Cursor, Codex, Gemini CLI, Windsurf)
 
-Este projeto está licenciado sob a **Licença MIT** — veja o arquivo [LICENSE](https://www.google.com/search?q=LICENSE) para detalhes.
+Copie as skills e o `AGENTS.md` para a pasta do seu projeto:
+
+```bash
+mkdir -p /caminho/do/seu/projeto/.agents/skills
+cp -r skills/* /caminho/do/seu/projeto/.agents/skills/
+cp AGENTS.md /caminho/do/seu/projeto/AGENTS.md
+```
+
+*No **OpenCode**, você também pode usar `.opencode/skills/<nome>/SKILL.md` (ele já lê `.agents/skills/` e `.claude/skills/`). Mantenha o nome da pasta igual ao campo `name:` no `SKILL.md`.*
+
+### Opção 2 — Claude Code (script automático)
+
+```bash
+chmod +x scripts/*.sh
+./scripts/install-local-agents.sh /caminho/do/seu/projeto
+```
+
+*(Opcional)* Para baixar também as skills oficiais de terceiros via `npx skills`:
+
+```bash
+./scripts/install-upstream-skills.sh
+```
+
+### Opção 3 — Hermes Agent (global)
+
+```bash
+mkdir -p ~/.hermes/skills/saas-squad
+cp -r skills/* ~/.hermes/skills/saas-squad/
+```
+
+Depois, as skills aparecem em `skills_list()` e podem ser chamadas com `/nome-da-skill`. Se preferir escopo por projeto, aponte `skills.external_dirs` no `config.yaml` para `.agents/skills`.
+
+### Opção 4 — Usar sem instalar nada
+
+Mesmo no chat do navegador (sem CLI), basta anexar ou colar o conteúdo de `AGENTS.md` + o arquivo do agente desejado (ex.: `agents/02-brainstorm-strategist.md` ou `agents/10-token-optimizer.md`) e pedir para a IA seguir aquelas instruções.
+
+---
+
+## 🎯 Primeiro uso em 3 passos
+
+1. **Comece pelo brainstorm:** peça para usar o `02-brainstorm-strategist` e descreva sua ideia em 2 ou 3 frases. Ele vai te entrevistar e gerar o `PROJECT_BRIEF.md`.
+2. **Ative o modo econômico (se precisar):** peça para o `10-token-optimizer` rodar a **Etapa 0** e informar se você está no **Modo Free-Tier** ou **Modo Local Leve**.
+3. **Avance por etapas até o gate:** siga a ordem **Design/Banco → Código → Revisões (`07`, `08`, `09`, `03`) → Aprovação (`01`)**.
+
+---
+
+## 📂 Estrutura do repositório
+
+```text
+ai-saas-agent-squad/
+├── AGENTS.md                        # Fonte única de verdade para qualquer agente
+├── CLAUDE.md                        # Ponteiro para o AGENTS.md (Claude Code)
+├── PROJECT_BRIEF.md.template        # Modelo de briefing do produto
+├── DESIGN.md.template               # Modelo de identidade visual
+├── agents/                          # Os 10 agentes especializados (01 a 10)
+├── skills/                          # As 10 skills modulares (SKILL.md)
+├── workflows/                       # Playbooks de novo SaaS e release gate
+├── templates/qa-playwright/         # Teste E2E de botões, rotas e responsividade
+├── scripts/                         # Instalação local, upstream e validador Python
+├── .github/workflows/validate.yml   # CI automático (estrutura + segredos)
+└── .gitleaks.toml                   # Detecção de chaves expostas
+```
+
+### Validação local
+
+Para conferir se todos os agentes, skills e arquivos obrigatórios estão íntegros:
+
+```bash
+python3 scripts/validate_squad.py
+```
+
+---
+
+## 📚 Fontes e referências
+
+Este kit reúne e adapta boas práticas de projetos abertos da comunidade:
+
+* [`anthropics/skills`](https://github.com/anthropics/skills) — padrão `SKILL.md` e `frontend-design`
+* [`vercel-labs/agent-skills`](https://github.com/vercel-labs/agent-skills) e [`vercel-labs/skills`](https://github.com/vercel-labs/skills) — guidelines web, performance Next.js/React e CLI `npx skills`
+* [`nextlevelbuilder/ui-ux-pro-max-skill`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) — estilos, paletas, tipografia e anti-padrões
+* [`obra/superpowers`](https://github.com/obra/superpowers) — brainstorming, worktrees, TDD e revisão de código
+* [`VoltAgent/awesome-claude-code-subagents`](https://github.com/VoltAgent/awesome-claude-code-subagents) — padrão de subagentes e roteamento
+* [`ageebgee-solutions/claude-agent-sdlc-toolkit`](https://github.com/ageebgee-solutions/claude-agent-sdlc-toolkit) — *hard release gates* e dupla aprovação
+* [`andrefelipevsilva/skill-saas-seguro`](https://github.com/andrefelipevsilva/skill-saas-seguro) — checklist brasileiro de 44 pontos (SaaS e LGPD)
+* [`briiirussell/cybersecurity-skills`](https://github.com/briiirussell/cybersecurity-skills) — OWASP Top 10, APIs e segurança de IA
+* [`stripe/ai`](https://github.com/stripe/ai) e [`supabase/agent-skills`](https://github.com/supabase/agent-skills) — pagamentos e banco de dados
+
+---
+
+## 📄 Licença
+
+Distribuído sob a **Licença MIT** — veja o arquivo [LICENSE](./LICENSE) para detalhes. Você pode usar, adaptar e compartilhar livremente.
